@@ -3,11 +3,11 @@ package Main;
 
 import View.FormLogin;
 import View.MenuDashboard;
-import View.Master.MenuKategori;
-import View.Master.MenuPegawai;
+import View.Master.MenuKategorii;
+import View.Master.MenuPegawaii;
 import View.Master.MenuPengguna;
 import View.Master.MenuPerangkat;
-import View.Transaksi.MenuTiket;
+import View.Transaksi.MenuTikett;
 import config.Database;
 import java.awt.Color;
 import java.sql.Connection;
@@ -20,12 +20,17 @@ public class MenuUtama extends javax.swing.JFrame {
   Connection conn;
     int xx, xy;
         private String userRole;
+         private String userID;
 
+    public String getUserID() {
+        return userID;
+    }
     
     public MenuUtama(String role) {
         this.userRole = role;
         initComponents();
-        // Initialize database connection
+        this.userID = userID;
+        
         conn = Database.getConnection();
         if (conn == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Koneksi database gagal!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
@@ -931,7 +936,7 @@ public class MenuUtama extends javax.swing.JFrame {
         pn_line1.setBackground(new Color(0, 102, 153));
         
         pn_utama.removeAll();
-        pn_utama.add(new MenuPegawai());
+        pn_utama.add(new MenuPegawaii());
         pn_utama.repaint();
         pn_utama.revalidate();
     }//GEN-LAST:event_btnPegawaiMouseClicked
@@ -952,7 +957,7 @@ public class MenuUtama extends javax.swing.JFrame {
         pn_line4.setBackground(new Color(0, 102, 153));
          
         pn_utama.removeAll();
-        pn_utama.add(new MenuTiket());
+        pn_utama.add(new MenuTikett(getUserID()));
         pn_utama.repaint();
         pn_utama.revalidate();
     }//GEN-LAST:event_btnTiketMouseClicked
@@ -974,7 +979,7 @@ public class MenuUtama extends javax.swing.JFrame {
         pn_line3.setBackground(new Color(0, 102, 153));
         
         pn_utama.removeAll();
-        pn_utama.add(new MenuKategori());
+        pn_utama.add(new MenuKategorii());
         pn_utama.repaint();
         pn_utama.revalidate();
     }//GEN-LAST:event_btnKategoriMouseClicked
