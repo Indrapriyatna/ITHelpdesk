@@ -1,6 +1,7 @@
 
-package View.Master;
+package View.Transaksi;
 
+import View.Master.MenuKategorii;
 import config.Database;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -310,4 +311,5 @@ private void loadData() {
     dispose();
 }
 
+  
 }

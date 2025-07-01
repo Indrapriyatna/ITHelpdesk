@@ -1,6 +1,7 @@
 
-package View.Master;
+package View.Transaksi;
 
+import View.Master.MenuKategorii;
 import config.Database;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -12,41 +13,48 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-public class DataPegawai extends javax.swing.JDialog {
+public class DataPerangkat extends javax.swing.JDialog {
 private final Connection conn;
     
-private String idPegawai;
-private String namaPegawai;
-private String email;
-private String jenisKelamin;
+private String idPerangkat;
+private String jenisPerangkat;
+private String merek;
+private String model;
+private String serialNumber;
 
-    public String getIdPegawai() {
-        return idPegawai;
+    public String getidPerangkat() {
+        return idPerangkat;
     }
 
-    public String getNamaPegawai() {
-        return namaPegawai;
+    public String getjenisPerangkat() {
+        return jenisPerangkat;
     }
 
-    public String getEmail() {
-        return email;
+    public String getmerek() {
+        return merek;
     }
 
-    public String getJenisKelamin() {
-        return jenisKelamin;
+    public String getmodel() {
+        return model;
     }
+    
+    public String getserialNumber() {
+        return serialNumber;
+    }
+    
 
-public DataPegawai(java.awt.Frame parent, boolean modal) {
+public DataPerangkat(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        
-        conn = Database.getConnection();
-        setTabelModel();
-        loadData();
-        actionButton();
-
+       
+       conn = Database.getConnection();
+       setTabelModel();
+       loadData();
+       actionButton();
+    
     }
 
     @SuppressWarnings("unchecked")
@@ -162,20 +170,23 @@ public DataPegawai(java.awt.Frame parent, boolean modal) {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(DataPegawai.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(DataPerangkat.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(DataPegawai.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(DataPerangkat.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(DataPegawai.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(DataPerangkat.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(DataPegawai.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(DataPerangkat.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                DataPegawai dialog = new DataPegawai(new javax.swing.JFrame(), true);
+                DataPerangkat dialog = new DataPerangkat(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -196,31 +207,30 @@ public DataPegawai(java.awt.Frame parent, boolean modal) {
     private Castom.JtextCustom txtSerch;
     // End of variables declaration//GEN-END:variables
 
-private void setTabelModel() {
-    DefaultTableModel model = new DefaultTableModel();
-    
-    model.addColumn("ID");
-    model.addColumn("Nama Pegawai");
-    model.addColumn("Email");
-    model.addColumn("Jenis Kelamin");
-    
-    tabelData.setModel(model);
-}
-
 private void loadData() {
         getData((DefaultTableModel) tabelData.getModel());
         
+    }
     
-}
-
-private void actionButton(){
+    
+    private void setTabelModel() {
+    DefaultTableModel model = new DefaultTableModel();
+    
+    model.addColumn("ID");
+    model.addColumn("Jenis Perangkat");
+    model.addColumn("Merek");
+    model.addColumn("Model");
+    model.addColumn("Serial Number");
+    
+    tabelData.setModel(model);
+   }
+    
+    private void actionButton(){
         txtSerch.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent ke) {
                 searchData();
             }
-
-            
         });
         
         tabelData.addMouseListener(new MouseAdapter() {
@@ -230,78 +240,88 @@ private void actionButton(){
             }
         });
     }
+    
+    
+    
+    private void getData(DefaultTableModel model) {
+    model.setRowCount(0); // Kosongkan tabel sebelum load data
 
-    private void getData(DefaultTableModel defaultTableModel) {
-    defaultTableModel.setRowCount(0); 
-
-    String sql = "SELECT * FROM pegawaii"; 
+    String sql = "SELECT * FROM perangkat_it";
 
     try (PreparedStatement st = conn.prepareStatement(sql);
          ResultSet rs = st.executeQuery()) {
 
         while (rs.next()) {
-            String idPegawai = rs.getString("id_pegawai");
-            String nama = rs.getString("nama");
-            String email = rs.getString("email");
-            String jenisKelamin = rs.getString("jenis_kelamin");
+            String id = rs.getString("id_perangkat");
+            String jenisPerangkat = rs.getString("jenis_perangkat");
+            String merek = rs.getString("merek");
+            String modelPerangkat = rs.getString("model");
+            String SN = rs.getString("serial_number");
 
             Object[] rowData = {
-                idPegawai, nama, email, jenisKelamin
-            };
-
-            defaultTableModel.addRow(rowData); // gunakan yang benar
-        }
-
-    } catch (SQLException e) {
-        Logger.getLogger(MenuPegawaii.class.getName()).log(Level.SEVERE, null, e);
-    }
-}
-
-     private void searchData() {
-    String kataKunci = txtSerch.getText().trim(); // gunakan nama variabel konsisten
-
-    DefaultTableModel model = (DefaultTableModel) tabelData.getModel();
-    model.setRowCount(0); // hapus baris sebelumnya
-
-    String sql = "SELECT * FROM pegawaii WHERE id_pegawai LIKE ? OR nama LIKE ? OR email LIKE ?";
-
-    try (PreparedStatement st = conn.prepareStatement(sql)) {
-        st.setString(1, "%" + kataKunci + "%");
-        st.setString(2, "%" + kataKunci + "%");
-        st.setString(3, "%" + kataKunci + "%");
-
-        ResultSet rs = st.executeQuery();
-
-        while (rs.next()) {
-            String idPegawai     = rs.getString("id_pegawai");
-            String namaPegawai   = rs.getString("nama");
-            String email         = rs.getString("email");
-            String jenisKelamin  = rs.getString("jenis_kelamin");
-      
-
-            Object[] rowData = {
-                idPegawai,
-                namaPegawai,
-                email,
-                jenisKelamin,
-                
+                id, jenisPerangkat, merek, modelPerangkat, SN
             };
 
             model.addRow(rowData);
         }
+
     } catch (SQLException e) {
-        Logger.getLogger(MenuPegawaii.class.getName()).log(Level.SEVERE, null, e);
+        Logger.getLogger(MenuKategorii.class.getName()).log(Level.SEVERE, null, e);
+      
     }
 }
-    
-      private void pilihData() {
+
+   
+    private void searchData() {
+    String kataKunci = txtSerch.getText().trim();
+
+    DefaultTableModel model = (DefaultTableModel) tabelData.getModel();
+    model.setRowCount(0); // Hapus data tabel sebelum isi ulang hasil pencarian
+
+    try {
+        String sql = "SELECT * FROM Perangkat_it WHERE id_perangkat LIKE ? OR jenis_perangkat LIKE ? OR merek LIKE ?";
+        try (PreparedStatement st = conn.prepareStatement(sql)) {
+            st.setString(1, "%" + kataKunci + "%");
+            st.setString(2, "%" + kataKunci + "%");
+            st.setString(3, "%" + kataKunci + "%");
+
+            ResultSet rs = st.executeQuery();
+
+            while (rs.next()) {
+                String idPerangkat    = rs.getString("id_perangkat");
+                String jenisPerangkat = rs.getString("jenis_perangkat");
+                String merek          = rs.getString("merek");
+                String modelPerangkat = rs.getString("model");
+                String SN             = rs.getString("serial_number");
+
+                Object[] rowData = {
+                    idPerangkat,
+                    jenisPerangkat,
+                    merek,
+                    modelPerangkat,
+                    SN
+                };
+
+                model.addRow(rowData);
+            }
+        }
+    } catch (SQLException e) {
+        Logger.getLogger(MenuKategorii.class.getName()).log(Level.SEVERE, null, e);
+        JOptionPane.showMessageDialog(null, "Gagal mencari data:\n" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+     
+     private void pilihData() {
     int row = tabelData.getSelectedRow();
 
-     idPegawai = tabelData.getValueAt(row, 0).toString();
-     namaPegawai  = tabelData.getValueAt(row, 1).toString(); 
-     email = tabelData.getValueAt(row, 2).toString();
-     jenisKelamin = tabelData.getValueAt(row, 3).toString();
-
+     idPerangkat = tabelData.getValueAt(row, 0).toString();
+     jenisPerangkat  = tabelData.getValueAt(row, 1).toString(); 
+     merek = tabelData.getValueAt(row, 2).toString();
+     model = tabelData.getValueAt(row, 3).toString();
+     serialNumber = tabelData.getValueAt(row, 4).toString();
     dispose();
 }
+
+  
 }

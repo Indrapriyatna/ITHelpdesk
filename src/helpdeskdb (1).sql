@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 23 Jun 2025 pada 14.56
+-- Waktu pembuatan: 01 Jul 2025 pada 16.52
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
@@ -28,11 +28,11 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `data_sementara` (
-  `id_kategori` varchar(20) NOT NULL,
-  `kategori` varchar(30) DEFAULT NULL,
-  `deskripsi` varchar(100) DEFAULT NULL,
-  `prioritas` varchar(30) DEFAULT NULL,
-  `status` enum('Open','Proses','Selesai','Close') DEFAULT NULL
+  `id_kategori` varchar(30) NOT NULL,
+  `kategori` varchar(100) NOT NULL,
+  `deskripsi` text DEFAULT NULL,
+  `prioritas` varchar(100) NOT NULL,
+  `status` enum('Open','Proses','Selesai','Close') DEFAULT 'Open'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -59,7 +59,12 @@ INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `deskripsi`, `prioritas`
 ('KTM2506002', 'Perangkat Keras', 'Mouse tidak aktif', 'Rendah', '2 jam', '2025-06-21 23:41:30'),
 ('KTM2506003', 'Jaringan', 'Jaringan Eror ', 'Tinggi', '3 jam', '2025-06-21 23:42:02'),
 ('KTM2506004', 'Perangkat Lunak', 'Update windows', 'Rendah', '1 jam', '2025-06-21 23:42:44'),
-('KTM2506005', 'Perangkat Lunak', 'Update sofware', 'Sedang', '2 jam', '2025-06-22 14:24:27');
+('KTM2506005', 'Perangkat Lunak', 'Update sofware', 'Sedang', '2 jam', '2025-06-22 14:24:27'),
+('KTM2506006', 'Perangkat Lunak', 'Sofware', 'Sedang', '2jam', '2025-06-25 13:18:52'),
+('KTM2506007', 'Jaringan', 'Wifi Mati', 'Rendah', '1 jam', '2025-06-25 14:57:33'),
+('KTM2506008', 'Perangkat Lunak', 'keyboard mati', 'Rendah', '1 jam', '2025-06-25 14:58:21'),
+('KTM2506009', 'Perangkat Lunak', 'Kabel eror', 'Sedang', '2 jam', '2025-06-25 14:59:56'),
+('KTM2506010', 'Perangkat Keras', 'Printer rusak', 'Sedang', '3 jam', '2025-06-25 15:00:27');
 
 -- --------------------------------------------------------
 
@@ -110,29 +115,74 @@ INSERT INTO `pegawaii` (`id_pegawai`, `nama`, `email`, `jenis_kelamin`, `jabatan
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `perangkat`
+-- Struktur dari tabel `peminjaman`
 --
 
-CREATE TABLE `perangkat` (
-  `device_id` int(11) NOT NULL,
-  `nama_perangkat` varchar(100) NOT NULL,
-  `device_type` varchar(50) DEFAULT NULL,
-  `serial_number` varchar(50) DEFAULT NULL,
-  `merk` varchar(100) NOT NULL,
-  `model` varchar(100) NOT NULL,
-  `tgl_pembelian` date DEFAULT NULL,
-  `status` varchar(100) NOT NULL
+CREATE TABLE `peminjaman` (
+  `id_peminjaman` varchar(30) NOT NULL,
+  `tanggal_peminjaman` date NOT NULL,
+  `status` enum('Tersedia','Dipinjam','Rusak','Hilang') NOT NULL,
+  `id_pegawai` varchar(30) NOT NULL,
+  `nama_pegawai` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `perangkat`
+-- Dumping data untuk tabel `peminjaman`
 --
 
-INSERT INTO `perangkat` (`device_id`, `nama_perangkat`, `device_type`, `serial_number`, `merk`, `model`, `tgl_pembelian`, `status`) VALUES
-(1, 'Laptop', 'Hardware', 'SN-137129391', 'Dell', 'razer 1312', '2025-05-01', 'dibeli'),
-(2, 'fsdfodsih', 'fdsfosj', 'fodsfpods', 'sfjdsjfps', 'dfsjspf', '2025-05-21', 'ojsofjosj'),
-(3, 'Switch', 'Network', 'SN-12391739', 'TP-LINK', 'TL-300', '2025-05-12', 'Pinjem wa '),
-(4, 'Pc ', 'Hardware', '12234566', 'SAMSUNG', 'laptop', '2025-06-12', 'bagus');
+INSERT INTO `peminjaman` (`id_peminjaman`, `tanggal_peminjaman`, `status`, `id_pegawai`, `nama_pegawai`) VALUES
+('PJN2506001', '2025-06-11', 'Tersedia', 'PGI2506002', 'Doni'),
+('PJN2506002', '2025-06-17', 'Dipinjam', 'PGI2506004', 'Dodi'),
+('PJN2506003', '2025-06-20', 'Tersedia', 'PGI2506003', 'Rani'),
+('PJN2506004', '2025-06-11', 'Tersedia', 'PGI2506006', 'Niap'),
+('PJN2506005', '2025-06-10', 'Dipinjam', 'PGI2506002', 'Doni'),
+('PJN2506006', '2025-06-10', 'Rusak', 'PGI2506005', 'Nina'),
+('PJN2506007', '2025-06-19', 'Rusak', 'PGI2506006', 'Niap'),
+('PJN2507001', '2025-07-25', 'Tersedia', 'PGI2506009', 'Riski'),
+('PJN2507002', '2025-07-17', 'Tersedia', 'PGI2506005', 'Nina'),
+('PJN2507003', '2025-07-15', 'Dipinjam', 'PGI2506003', 'Rani');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `peminjaman_sementara`
+--
+
+CREATE TABLE `peminjaman_sementara` (
+  `id_perangkat` varchar(20) NOT NULL,
+  `jenis_perangkat` varchar(50) NOT NULL,
+  `merek` varchar(50) NOT NULL,
+  `model` varchar(50) DEFAULT NULL,
+  `serial_number` varchar(100) DEFAULT NULL,
+  `status` enum('Tersedia','Dipinjam','Rusak','Hilang') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `perangkat_it`
+--
+
+CREATE TABLE `perangkat_it` (
+  `id_perangkat` varchar(10) NOT NULL,
+  `nama_perangkat` varchar(100) NOT NULL,
+  `jenis_perangkat` enum('Laptop','Printer','Switch','Monitor','Lainnya') NOT NULL,
+  `merek` varchar(100) DEFAULT NULL,
+  `model` varchar(100) DEFAULT NULL,
+  `serial_number` varchar(100) DEFAULT NULL,
+  `tanggal_pembelian` date DEFAULT NULL,
+  `kondisi` enum('Baru','Bekas','Rusak') DEFAULT 'Baru',
+  `status` enum('Tersedia','Dipinjam','Rusak') DEFAULT 'Tersedia'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `perangkat_it`
+--
+
+INSERT INTO `perangkat_it` (`id_perangkat`, `nama_perangkat`, `jenis_perangkat`, `merek`, `model`, `serial_number`, `tanggal_pembelian`, `kondisi`, `status`) VALUES
+('PKT2506001', 'Laptop Kantor 01', 'Laptop', 'Asus', 'ASUS ZenBook 14 UX425', 'L8N0CV01234567', '2025-06-24', 'Baru', 'Tersedia'),
+('PKT2506002', 'Switch Lantai 2', 'Switch', 'Cisco', 'Catalyst 2960X-24TS-L', 'SN: FOC1234A0BC', '2025-06-30', 'Bekas', 'Dipinjam'),
+('PKT2506003', 'Finance-Monitor-02', 'Monitor', 'Samsung', 'G 24MK600M (24” FHD IPS)', 'SN: H3LMQS123456', '2025-06-24', 'Rusak', 'Rusak');
 
 -- --------------------------------------------------------
 
@@ -141,12 +191,25 @@ INSERT INTO `perangkat` (`device_id`, `nama_perangkat`, `device_type`, `serial_n
 --
 
 CREATE TABLE `tiket` (
-  `id_tiket` varchar(10) NOT NULL,
-  `kategori` varchar(100) DEFAULT NULL,
-  `deskripsi` text DEFAULT NULL,
+  `id_tiket` varchar(30) NOT NULL,
+  `start_date` date DEFAULT NULL,
+  `end_date` date DEFAULT NULL,
   `status` enum('Open','Proses','Selesai','Close') DEFAULT 'Open',
+  `id_pegawai` varchar(10) DEFAULT NULL,
   `nama_pegawai` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `tiket`
+--
+
+INSERT INTO `tiket` (`id_tiket`, `start_date`, `end_date`, `status`, `id_pegawai`, `nama_pegawai`) VALUES
+('', '2025-06-12', '2025-06-18', 'Proses', '', ''),
+('TKT2506001', '2025-06-12', '2025-06-18', 'Proses', 'PGI2506007', 'Nisa'),
+('TKT2506002', '2025-06-10', '2025-06-26', 'Selesai', 'PGI2506007', 'Nisa'),
+('TKT2506003', '2025-06-20', '2025-06-28', 'Proses', 'PGI2506008', 'Rini'),
+('TKT2506004', '2025-06-17', '2025-06-19', 'Open', 'PGI2506006', 'Niap'),
+('TKT2507001', '2025-07-16', '2025-07-17', 'Open', 'PGI2506005', 'Nina');
 
 -- --------------------------------------------------------
 
@@ -197,10 +260,23 @@ ALTER TABLE `pegawaii`
   ADD PRIMARY KEY (`id_pegawai`);
 
 --
--- Indeks untuk tabel `perangkat`
+-- Indeks untuk tabel `peminjaman`
 --
-ALTER TABLE `perangkat`
-  ADD PRIMARY KEY (`device_id`);
+ALTER TABLE `peminjaman`
+  ADD PRIMARY KEY (`id_peminjaman`);
+
+--
+-- Indeks untuk tabel `peminjaman_sementara`
+--
+ALTER TABLE `peminjaman_sementara`
+  ADD PRIMARY KEY (`id_perangkat`),
+  ADD UNIQUE KEY `serial_number` (`serial_number`);
+
+--
+-- Indeks untuk tabel `perangkat_it`
+--
+ALTER TABLE `perangkat_it`
+  ADD PRIMARY KEY (`id_perangkat`);
 
 --
 -- Indeks untuk tabel `tiket`
@@ -219,12 +295,6 @@ ALTER TABLE `users`
 --
 -- AUTO_INCREMENT untuk tabel yang dibuang
 --
-
---
--- AUTO_INCREMENT untuk tabel `perangkat`
---
-ALTER TABLE `perangkat`
-  MODIFY `device_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT untuk tabel `users`

@@ -661,7 +661,7 @@ private void insertData() {
         return;
     }
 
-    String sql = "INSERT INTO pegawaii (id_pegawai, nama, email, jenis_kelamin, jabatan, telepon, tanggal_bergabung) " +
+    String sql = "INSERT INTO perangkat_id (id_pegawai, nama, email, jenis_kelamin, jabatan, telepon, tanggal_bergabung) " +
                  "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
     try (PreparedStatement st = conn.prepareStatement(sql)) {
