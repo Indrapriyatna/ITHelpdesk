@@ -1,9 +1,16 @@
 
 package View;
+import View.Laporan.LaporanTiket;
 import config.Database;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class MenuDashboard extends javax.swing.JPanel {
   
@@ -46,7 +53,7 @@ public class MenuDashboard extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable_Custom1 = new Castom.JTable_Custom();
+        tableTiket = new Castom.JTable_Custom();
 
         setLayout(new java.awt.CardLayout());
 
@@ -242,7 +249,7 @@ public class MenuDashboard extends javax.swing.JPanel {
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/dashboard (1).png"))); // NOI18N
 
-        jTable_Custom1.setModel(new javax.swing.table.DefaultTableModel(
+        tableTiket.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -253,7 +260,7 @@ public class MenuDashboard extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane2.setViewportView(jTable_Custom1);
+        jScrollPane2.setViewportView(tableTiket);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -275,8 +282,7 @@ public class MenuDashboard extends javax.swing.JPanel {
                             .addGap(76, 76, 76)
                             .addComponent(cardPeminjaman, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(91, 91, 91)
-                            .addComponent(cardPengembalian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(cardPengembalian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
                         .addGap(25, 25, 25)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -318,7 +324,6 @@ public class MenuDashboard extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane2;
-    private Castom.JTable_Custom jTable_Custom1;
     private javax.swing.JLabel lb_anggota;
     private javax.swing.JLabel lb_anggota2;
     private javax.swing.JLabel lb_anggota3;
@@ -331,6 +336,7 @@ public class MenuDashboard extends javax.swing.JPanel {
     private javax.swing.JLabel lb_jumlahPeminjaman;
     private javax.swing.JLabel lb_jumlahPengembalian;
     private javax.swing.JLabel lb_jumlahTiket;
+    private Castom.JTable_Custom tableTiket;
     // End of variables declaration//GEN-END:variables
 
     
@@ -415,4 +421,7 @@ public class MenuDashboard extends javax.swing.JPanel {
         lb_jumlahPeminjaman.setText(String.valueOf(jumlahPeminjaman()));
         lb_jumlahPengembalian.setText(String.valueOf(jumlahPengembalian()));
     }
+    
+      
+    
 }

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="LaporanPengembalian" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6d242f3b-ec2b-471f-902b-cb9ac7d2608d">
+    <property name="ireport.zoom" value="1.3310000000000013"/>
+    <property name="ireport.x" value="0"/>
+    <property name="ireport.y" value="0"/>
+    <parameter name="tanggalMulai" class="java.sql.Date"/>
+    <parameter name="tanggalAkhir" class="java.sql.Date"/>
+    <queryString>
+        <![CDATA[SELECT id_pengembalian AS ID_Pengembalian, id_peminjaman AS ID_Peminjaman, tanggal_peminjaman AS Tanggal_Peminjaman, tanggal_pengembalian AS Tanggal_Pengembalian, status AS Status, id_pegawai AS ID_Pegawai, nama_pegawai AS Nama_Pegawai
+                FROM pengembalian
+                WHERE tanggal_pengembalian BETWEEN $P{tanggalMulai} AND $P{tanggalAkhir}
+                ORDER BY id_pengembalian ASC]]>
+    </queryString>
+    <field name="ID_Pengembalian" class="java.lang.String"/>
+    <field name="ID_Peminjaman" class="java.lang.String"/>
+    <field name="Tanggal_Peminjaman" class="java.sql.Date"/>
+    <field name="Tanggal_Pengembalian" class="java.sql.Date"/>
+    <field name="Status" class="java.lang.String"/>
+    <field name="ID_Pegawai" class="java.lang.String"/>
+    <field name="Nama_Pegawai" class="java.lang.String"/>
+    <background>
+        <band/>
+    </background>
+    <title>
+        <band height="72">
+            <frame>
+                <reportElement mode="Opaque" x="-20" y="-20" width="843" height="92" backcolor="#3498DB" uuid="e498b824-f4a1-431f-91ee-f54b3e4f3f43"/>
+                <staticText>
+                    <reportElement x="291" y="14" width="244" height="43" forecolor="#FFFFFF" uuid="daf88ba4-8051-4ceb-920f-bf74e57970d5"/>
+                    <textElement textAlignment="Center" verticalAlignment="Middle">
+                        <font size="24" isBold="true"/>
+                    </textElement>
+                    <text><![CDATA[Laporan Pengembalian]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="298" y="57" width="230" height="20" forecolor="#FFFFFF" uuid="359b42e5-ad34-467e-a0fb-1bfaf623874e"/>
+                    <textElement textAlignment="Center" verticalAlignment="Middle">
+                        <font size="14" isBold="false"/>
+                    </textElement>
+                    <text><![CDATA[IT Helpdesk]]></text>
+                </staticText>
+            </frame>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="21">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="91" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="3089fd62-6261-4ef5-9d1c-ae6613f39ca8"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID Pengembalian]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="91" y="0" width="82" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="d635cb56-8237-4282-9ee7-e29345cba638"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID Peminjaman]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="173" y="0" width="117" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="781983e4-6a08-443f-834a-c39d45d6fdb6"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Tanggal Peminjaman]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="290" y="0" width="136" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="a0825cff-9157-4743-a561-ee7bc54fe366"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Tanggal Pengembalian]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="426" y="0" width="102" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="82a2989a-787b-4e53-86bc-a1eebfe336db"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="528" y="0" width="100" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="e960878e-5c16-41d2-8e8c-45afa9ccd391"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID Pegawai]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="628" y="0" width="174" height="20" forecolor="#3498DB" backcolor="#E6E6E6" uuid="f9ba1893-d0e7-49bc-8fca-7357814012be"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Nama Pegawai]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <line>
+                <reportElement positionType="FixRelativeToBottom" x="0" y="19" width="802" height="1" uuid="0af7ba04-145b-4960-b8ff-8f64219a1154"/>
+                <graphicElement>
+                    <pen lineWidth="0.5"/>
+                </graphicElement>
+            </line>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="0" y="0" width="91" height="20" uuid="6bb6a7d1-3478-4a5c-b519-4e8dd5677dc0"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ID_Pengembalian}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="91" y="0" width="82" height="20" uuid="31a4db7e-16b5-4450-ab4c-ed638413226a"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ID_Peminjaman}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="173" y="0" width="117" height="20" uuid="47fc6cba-44f7-4604-93e7-5e3c99c7bd57"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Tanggal_Peminjaman} != null ? new SimpleDateFormat("yyyy-MM-dd").format($F{Tanggal_Peminjaman}) : ""]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="290" y="0" width="136" height="20" uuid="1ff8aa26-8827-44d9-88a2-80e2cde0bc45"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Tanggal_Pengembalian} != null ? new SimpleDateFormat("yyyy-MM-dd").format($F{Tanggal_Pengembalian}) : ""]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="426" y="0" width="102" height="20" uuid="1fa91a81-0621-462e-a448-77089b0ab62c"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Status}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="528" y="0" width="100" height="20" uuid="d88d8291-bb48-4e10-8200-2ab567d4ef5d"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ID_Pegawai}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="628" y="0" width="174" height="20" uuid="29657e46-10e1-4a5f-ac23-bbd8b36c7ffa"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Nama_Pegawai}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <columnFooter>
+        <band height="122">
+            <textField>
+                <reportElement x="670" y="17" width="100" height="20" uuid="d0518226-ea93-497e-ba55-6d2d43e4fe66"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[new java.text.SimpleDateFormat("EEEE, d MMMM yyyy", new java.util.Locale("id")).format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="625" y="37" width="145" height="20" uuid="1830bfb2-47da-4d48-84dc-f010d3382a7d"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Anggi Satriawan]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="625" y="89" width="145" height="20" uuid="19f2398a-95ce-4f8e-b608-e562a008b62a"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[CEO Masbro Helpdesk]]></text>
+            </staticText>
+            <elementGroup>
+                <staticText>
+                    <reportElement x="625" y="17" width="45" height="20" uuid="09f76607-1bf7-478a-9927-87cb6101a340"/>
+                    <textElement verticalAlignment="Middle"/>
+                    <text><![CDATA[Jakarta]]></text>
+                </staticText>
+            </elementGroup>
+        </band>
+    </columnFooter>
+    <pageFooter>
+        <band height="17">
+            <textField>
+                <reportElement mode="Opaque" x="0" y="4" width="762" height="13" backcolor="#E6E6E6" uuid="57f02692-ebc1-4bc3-b67b-4e9998c94695"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement mode="Opaque" x="762" y="4" width="40" height="13" backcolor="#E6E6E6" uuid="d4f904ec-5014-4440-8d69-a0d5286ab7b9"/>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+            <textField pattern="EEEEE dd MMMMM yyyy">
+                <reportElement x="0" y="4" width="100" height="13" uuid="47527e7b-03bb-4285-b63a-8f12b7146955"/>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>

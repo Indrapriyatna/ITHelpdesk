@@ -1,7 +1,7 @@
-
 package View;
 
 import Main.MenuUtama;
+import Main.MenuUtamaUser; // Pastikan kelas ini ada
 import config.Database;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -12,17 +12,16 @@ import javax.swing.JOptionPane;
 public class FormLogin extends javax.swing.JFrame {
 
     int xx, xy;
-        private Connection conn;
-    
+    private Connection conn;
+
     public FormLogin() {
-         initComponents();
+        initComponents();
         conn = Database.getConnection();
         if (conn == null) {
             JOptionPane.showMessageDialog(this, "Koneksi database gagal!", "Error", JOptionPane.ERROR_MESSAGE);
             System.exit(1);
         }
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -167,7 +166,7 @@ public class FormLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_formMouseDragged
 
     private void btn_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_loginActionPerformed
-  String username = jtextCustom1.getText();
+ String username = jtextCustom1.getText();
         String password = new String(jpasswordCustom1.getPassword());
 
         // Validate input
@@ -185,10 +184,19 @@ public class FormLogin extends javax.swing.JFrame {
 
             if (rs.next()) {
                 String role = rs.getString("role");
-                MenuUtama mn = new MenuUtama(role);
-                mn.setVisible(true);
-                mn.revalidate();
-                dispose();
+                if ("admin".equals(role)) {
+                    MenuUtama mn = new MenuUtama(role);
+                    mn.setVisible(true);
+                    mn.revalidate();
+                    dispose();
+                } else if ("user".equals(role)) {
+                    MenuUtamaUser mu = new MenuUtamaUser(); // Asumsikan konstruktor default
+                    mu.setVisible(true);
+                    mu.revalidate();
+                    dispose();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Role tidak dikenali!", "Error", JOptionPane.ERROR_MESSAGE);
+                }
             } else {
                 JOptionPane.showMessageDialog(this, "Username atau Password salah!", "Error", JOptionPane.ERROR_MESSAGE);
             }
@@ -205,11 +213,8 @@ public class FormLogin extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
+      /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -226,7 +231,6 @@ public class FormLogin extends javax.swing.JFrame {
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(FormLogin.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */

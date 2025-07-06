@@ -2,6 +2,10 @@
 package Main;
 
 import View.FormLogin;
+import View.Laporan.LaporanPegawaii;
+import View.Laporan.LaporanPeminjaman;
+import View.Laporan.LaporanPengembalian;
+import View.Laporan.LaporanTiket;
 import View.MenuDashboard;
 import View.Master.MenuKategorii;
 import View.Master.MenuPegawaii;
@@ -106,7 +110,7 @@ public class MenuUtama extends javax.swing.JFrame {
         pn_line7 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
         btn_laporantiket = new javax.swing.JLabel();
-        pn_btnLaporanPeminjaman1 = new javax.swing.JPanel();
+        pn_btnLaporanPengembalian = new javax.swing.JPanel();
         pn_line11 = new javax.swing.JPanel();
         jLabel18 = new javax.swing.JLabel();
         btn_laporanpengembalian = new javax.swing.JLabel();
@@ -712,7 +716,7 @@ public class MenuUtama extends javax.swing.JFrame {
                 .addGap(10, 10, 10))
         );
 
-        pn_btnLaporanPeminjaman1.setBackground(new java.awt.Color(255, 255, 255));
+        pn_btnLaporanPengembalian.setBackground(new java.awt.Color(255, 255, 255));
 
         pn_line11.setBackground(new java.awt.Color(255, 255, 255));
         pn_line11.setPreferredSize(new java.awt.Dimension(5, 35));
@@ -745,11 +749,11 @@ public class MenuUtama extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout pn_btnLaporanPeminjaman1Layout = new javax.swing.GroupLayout(pn_btnLaporanPeminjaman1);
-        pn_btnLaporanPeminjaman1.setLayout(pn_btnLaporanPeminjaman1Layout);
-        pn_btnLaporanPeminjaman1Layout.setHorizontalGroup(
-            pn_btnLaporanPeminjaman1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pn_btnLaporanPeminjaman1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pn_btnLaporanPengembalianLayout = new javax.swing.GroupLayout(pn_btnLaporanPengembalian);
+        pn_btnLaporanPengembalian.setLayout(pn_btnLaporanPengembalianLayout);
+        pn_btnLaporanPengembalianLayout.setHorizontalGroup(
+            pn_btnLaporanPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pn_btnLaporanPengembalianLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addComponent(pn_line11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -758,13 +762,13 @@ public class MenuUtama extends javax.swing.JFrame {
                 .addComponent(btn_laporanpengembalian, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
         );
-        pn_btnLaporanPeminjaman1Layout.setVerticalGroup(
-            pn_btnLaporanPeminjaman1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pn_btnLaporanPeminjaman1Layout.createSequentialGroup()
+        pn_btnLaporanPengembalianLayout.setVerticalGroup(
+            pn_btnLaporanPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pn_btnLaporanPengembalianLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addGroup(pn_btnLaporanPeminjaman1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pn_btnLaporanPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pn_line11, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
-                    .addGroup(pn_btnLaporanPeminjaman1Layout.createSequentialGroup()
+                    .addGroup(pn_btnLaporanPengembalianLayout.createSequentialGroup()
                         .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(btn_laporanpengembalian, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -831,6 +835,15 @@ public class MenuUtama extends javax.swing.JFrame {
         );
 
         pn_btnLaporanPegawai.setBackground(new java.awt.Color(255, 255, 255));
+        pn_btnLaporanPegawai.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                pn_btnLaporanPegawaiAncestorAdded(evt);
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
 
         pn_line9.setBackground(new java.awt.Color(255, 255, 255));
         pn_line9.setPreferredSize(new java.awt.Dimension(5, 35));
@@ -940,7 +953,7 @@ public class MenuUtama extends javax.swing.JFrame {
                         .addComponent(jButtonCustom5, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pn_kiriLayout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(pn_btnLaporanPeminjaman1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(pn_btnLaporanPengembalian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pn_kiriLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(pn_btnpeminjaman, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -985,7 +998,7 @@ public class MenuUtama extends javax.swing.JFrame {
                 .addGap(10, 10, 10)
                 .addComponent(pn_btnLaporanPeminjaman, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pn_btnLaporanPeminjaman1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pn_btnLaporanPengembalian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addComponent(jButtonCustom5, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30))
@@ -1179,38 +1192,71 @@ public class MenuUtama extends javax.swing.JFrame {
 
     private void btn_laporantiketMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporantiketMouseClicked
         // TODO add your handling code here:
+               pn_btnLaporanTiket.setBackground(new Color(240, 240, 240 ));
+        pn_line7.setBackground(new Color(0, 102, 153));
+         
+        pn_utama.removeAll();
+        pn_utama.add(new LaporanTiket(userID));
+        pn_utama.repaint();
+        pn_utama.revalidate();
     }//GEN-LAST:event_btn_laporantiketMouseClicked
 
     private void btn_laporantiketMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporantiketMouseEntered
         // TODO add your handling code here:
+               pn_btnLaporanTiket.setBackground(new Color(250, 250, 250 ));
+         pn_line7.setBackground(new Color(0, 102, 153));
     }//GEN-LAST:event_btn_laporantiketMouseEntered
 
     private void btn_laporantiketMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporantiketMouseExited
         // TODO add your handling code here:
+        pn_btnLaporanTiket.setBackground(new Color(255, 255, 255 ));
+         pn_line7.setBackground(new Color(255, 255, 255));
     }//GEN-LAST:event_btn_laporantiketMouseExited
 
     private void btn_laporanpeminjamanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpeminjamanMouseClicked
         // TODO add your handling code here:
+                pn_btnLaporanPeminjaman.setBackground(new Color(240, 240, 240 ));
+        pn_line8.setBackground(new Color(0, 102, 153));
+         
+        pn_utama.removeAll();
+        pn_utama.add(new LaporanPeminjaman(userID));
+        pn_utama.repaint();
+        pn_utama.revalidate();
     }//GEN-LAST:event_btn_laporanpeminjamanMouseClicked
 
     private void btn_laporanpeminjamanMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpeminjamanMouseEntered
         // TODO add your handling code here:
+        pn_btnLaporanPeminjaman.setBackground(new Color(250, 250, 250 ));
+         pn_line8.setBackground(new Color(0, 102, 153));
     }//GEN-LAST:event_btn_laporanpeminjamanMouseEntered
 
     private void btn_laporanpeminjamanMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpeminjamanMouseExited
         // TODO add your handling code here:
+          pn_btnLaporanPeminjaman.setBackground(new Color(255, 255, 255 ));
+         pn_line8.setBackground(new Color(255, 255, 255));
     }//GEN-LAST:event_btn_laporanpeminjamanMouseExited
 
     private void btn_laporanpengadaanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengadaanMouseClicked
         // TODO add your handling code here:
+             pn_btnLaporanPegawai.setBackground(new Color(240, 240, 240 ));
+        pn_line9.setBackground(new Color(0, 102, 153));
+         
+        pn_utama.removeAll();
+        pn_utama.add(new LaporanPegawaii());
+        pn_utama.repaint();
+        pn_utama.revalidate();
     }//GEN-LAST:event_btn_laporanpengadaanMouseClicked
 
     private void btn_laporanpengadaanMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengadaanMouseEntered
         // TODO add your handling code here:
+                pn_btnLaporanPegawai.setBackground(new Color(250, 250, 250 ));
+         pn_line9.setBackground(new Color(0, 102, 153));
     }//GEN-LAST:event_btn_laporanpengadaanMouseEntered
 
     private void btn_laporanpengadaanMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengadaanMouseExited
         // TODO add your handling code here:
+           pn_btnLaporanPegawai.setBackground(new Color(255, 255, 255 ));
+         pn_line9.setBackground(new Color(255, 255, 255));
     }//GEN-LAST:event_btn_laporanpengadaanMouseExited
 
     private void btnPenggunaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPenggunaMouseClicked
@@ -1277,16 +1323,25 @@ public class MenuUtama extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_peminjamanMouseExited
 
     private void btn_laporanpengembalianMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengembalianMouseClicked
-      
+             pn_btnLaporanPengembalian.setBackground(new Color(240, 240, 240 ));
+        pn_line11.setBackground(new Color(0, 102, 153));
+         
+        pn_utama.removeAll();
+        pn_utama.add(new LaporanPengembalian(getUserID()));
+        pn_utama.repaint();
+        pn_utama.revalidate();
     }//GEN-LAST:event_btn_laporanpengembalianMouseClicked
 
     private void btn_laporanpengembalianMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengembalianMouseEntered
       
+        pn_btnLaporanPengembalian.setBackground(new Color(250, 250, 250 ));
+        pn_line11.setBackground(new Color(0, 102, 153));
       
     }//GEN-LAST:event_btn_laporanpengembalianMouseEntered
 
     private void btn_laporanpengembalianMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengembalianMouseExited
-       
+       pn_btnLaporanPengembalian.setBackground(new Color(255, 255, 255 ));
+        pn_line11.setBackground(new Color(255, 255, 255));
     }//GEN-LAST:event_btn_laporanpengembalianMouseExited
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
@@ -1295,6 +1350,10 @@ public class MenuUtama extends javax.swing.JFrame {
         pn_utama.repaint();
         pn_utama.revalidate();
     }//GEN-LAST:event_formWindowOpened
+
+    private void pn_btnLaporanPegawaiAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_pn_btnLaporanPegawaiAncestorAdded
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pn_btnLaporanPegawaiAncestorAdded
 
     /**
      * @param args the command line arguments
@@ -1366,7 +1425,7 @@ public class MenuUtama extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel pn_btnLaporanPegawai;
     private javax.swing.JPanel pn_btnLaporanPeminjaman;
-    private javax.swing.JPanel pn_btnLaporanPeminjaman1;
+    private javax.swing.JPanel pn_btnLaporanPengembalian;
     private javax.swing.JPanel pn_btnLaporanTiket;
     private javax.swing.JPanel pn_btnPengguna;
     private javax.swing.JPanel pn_btnPerangkat;
