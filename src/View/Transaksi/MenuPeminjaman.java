@@ -251,7 +251,7 @@ public final class MenuPeminjaman extends javax.swing.JPanel {
 
         jLabel23.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         jLabel23.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel23.setText("ID Tiket");
+        jLabel23.setText("ID Peminjaman");
 
         jLabel30.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         jLabel30.setForeground(new java.awt.Color(102, 102, 102));
@@ -262,25 +262,26 @@ public final class MenuPeminjaman extends javax.swing.JPanel {
         panelCustom1Layout.setHorizontalGroup(
             panelCustom1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelCustom1Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addContainerGap()
                 .addComponent(jLabel23)
-                .addGap(30, 30, 30)
-                .addComponent(txt_ID, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(116, 116, 116)
-                .addComponent(jLabel30)
                 .addGap(18, 18, 18)
+                .addComponent(txt_ID, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel30)
+                .addGap(37, 37, 37)
                 .addComponent(tglPeminjaman, javax.swing.GroupLayout.PREFERRED_SIZE, 312, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(509, Short.MAX_VALUE))
+                .addGap(32, 32, 32))
         );
         panelCustom1Layout.setVerticalGroup(
             panelCustom1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelCustom1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(panelCustom1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
-                    .addComponent(jLabel23)
-                    .addComponent(txt_ID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel30)
-                    .addComponent(tglPeminjaman, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(panelCustom1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(tglPeminjaman, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(panelCustom1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel23)
+                        .addComponent(txt_ID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel30)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -606,7 +607,7 @@ public final class MenuPeminjaman extends javax.swing.JPanel {
                         .addComponent(btnUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnCancel2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 331, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 332, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -804,11 +805,12 @@ public final class MenuPeminjaman extends javax.swing.JPanel {
        txtJenis.setText("");
        txtMerek.setText("");
        txtModel.setText("");
+       txtSN.setText("");
    }
 
 private void setTabelModel() {
     DefaultTableModel model = new DefaultTableModel();
-    model.addColumn("ID");
+    model.addColumn("ID Peminjaman");
     model.addColumn("Tanggal Peminjaman");
     model.addColumn("Status");
     model.addColumn("ID Pegawai");
@@ -1093,7 +1095,7 @@ private void insertDataSementara() {
     String status = cboStatus.getSelectedItem() != null ? cboStatus.getSelectedItem().toString() : "";
 
     // Validasi input
-    if (idPerangkat.isEmpty() || jenis.isEmpty() || merek.isEmpty() || model.isEmpty() || SN.isEmpty() || status.isEmpty()) {
+    if (idPerangkat.isEmpty() || jenis.isEmpty() || merek.isEmpty() || model.isEmpty() || SN.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Semua kolom harus diisi!", "Validasi", JOptionPane.ERROR_MESSAGE);
         return;
     }
@@ -1184,7 +1186,7 @@ private void insertData() {
         }
 
         if (status.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Data peminjaman sementara kosong atau status belum diatur.", "Validasi", JOptionPane.WARNING_MESSAGE);
+            
             return;
         }
 

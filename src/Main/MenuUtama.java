@@ -8,6 +8,7 @@ import View.Master.MenuPegawaii;
 import View.Master.MenuPengguna;
 import View.Master.MenuPerangkatt;
 import View.Transaksi.MenuPeminjaman;
+import View.Transaksi.MenuPengembalian;
 import View.Transaksi.MenuTikett;
 import config.Database;
 import java.awt.Color;
@@ -143,6 +144,11 @@ public class MenuUtama extends javax.swing.JFrame {
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 formMousePressed(evt);
+            }
+        });
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
             }
         });
 
@@ -1152,15 +1158,23 @@ public class MenuUtama extends javax.swing.JFrame {
     }//GEN-LAST:event_btnPerangkatMouseExited
 
     private void btn_pengembalianMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_pengembalianMouseClicked
-        // TODO add your handling code here:
+        pn_btnpengembalian.setBackground(new Color(240, 240, 240 ));
+        pn_line5.setBackground(new Color(0, 102, 153));
+         
+        pn_utama.removeAll();
+        pn_utama.add(new MenuPengembalian(userID));
+        pn_utama.repaint();
+        pn_utama.revalidate();
     }//GEN-LAST:event_btn_pengembalianMouseClicked
 
     private void btn_pengembalianMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_pengembalianMouseEntered
-        // TODO add your handling code here:
+       pn_btnpengembalian.setBackground(new Color(250, 250, 250 ));
+         pn_line5.setBackground(new Color(0, 102, 153));
     }//GEN-LAST:event_btn_pengembalianMouseEntered
 
     private void btn_pengembalianMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_pengembalianMouseExited
-        // TODO add your handling code here:
+      pn_btnpengembalian.setBackground(new Color(255, 255, 255 ));
+         pn_line5.setBackground(new Color(255, 255, 255));
     }//GEN-LAST:event_btn_pengembalianMouseExited
 
     private void btn_laporantiketMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporantiketMouseClicked
@@ -1274,6 +1288,13 @@ public class MenuUtama extends javax.swing.JFrame {
     private void btn_laporanpengembalianMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_laporanpengembalianMouseExited
        
     }//GEN-LAST:event_btn_laporanpengembalianMouseExited
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        pn_utama.removeAll();
+        pn_utama.add(new MenuDashboard());
+        pn_utama.repaint();
+        pn_utama.revalidate();
+    }//GEN-LAST:event_formWindowOpened
 
     /**
      * @param args the command line arguments

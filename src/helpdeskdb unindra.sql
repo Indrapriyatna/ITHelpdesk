@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 01 Jul 2025 pada 16.52
+-- Waktu pembuatan: 06 Jul 2025 pada 07.42
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
@@ -90,7 +90,7 @@ INSERT INTO `pegawaii` (`id_pegawai`, `nama`, `email`, `jenis_kelamin`, `jabatan
 ('PGI2506001', 'Reza', 'reza1@gmail.com', 'Laki-Laki', 'Admin', '081111', '2025-06-12'),
 ('PGI2506002', 'Doni', 'Doni1@gmail.com', 'Laki-Laki', 'User', '08111111', '2025-06-04'),
 ('PGI2506003', 'Rani', 'rani123@gmail.com', 'Perempuan', 'User', '098222222', '2025-06-11'),
-('PGI2506004', 'Dodi', 'dodi21@gmail.com', 'Laki-Laki', 'User', '081111111', '2025-06-06'),
+('PGI2506004', 'Dodir', 'dodi21@gmail.com', 'Laki-Laki', 'User', '081111111', '2025-06-06'),
 ('PGI2506005', 'Nina', 'nina2@gmail.com', 'Perempuan', 'User', '08222222222', '2025-06-20'),
 ('PGI2506006', 'Niap', 'nia13@gmail.com', 'Perempuan', 'User', '082222333344', '2025-06-07'),
 ('PGI2506007', 'Nisa', 'nisa45@gmail.com', 'Perempuan', 'Admin', '081234545', '2025-06-18'),
@@ -131,16 +131,11 @@ CREATE TABLE `peminjaman` (
 --
 
 INSERT INTO `peminjaman` (`id_peminjaman`, `tanggal_peminjaman`, `status`, `id_pegawai`, `nama_pegawai`) VALUES
-('PJN2506001', '2025-06-11', 'Tersedia', 'PGI2506002', 'Doni'),
-('PJN2506002', '2025-06-17', 'Dipinjam', 'PGI2506004', 'Dodi'),
-('PJN2506003', '2025-06-20', 'Tersedia', 'PGI2506003', 'Rani'),
-('PJN2506004', '2025-06-11', 'Tersedia', 'PGI2506006', 'Niap'),
-('PJN2506005', '2025-06-10', 'Dipinjam', 'PGI2506002', 'Doni'),
-('PJN2506006', '2025-06-10', 'Rusak', 'PGI2506005', 'Nina'),
-('PJN2506007', '2025-06-19', 'Rusak', 'PGI2506006', 'Niap'),
-('PJN2507001', '2025-07-25', 'Tersedia', 'PGI2506009', 'Riski'),
-('PJN2507002', '2025-07-17', 'Tersedia', 'PGI2506005', 'Nina'),
-('PJN2507003', '2025-07-15', 'Dipinjam', 'PGI2506003', 'Rani');
+('PJN2507001', '2025-07-17', 'Dipinjam', 'PGI2506002', 'Doni'),
+('PJN2507002', '2025-07-23', 'Tersedia', 'PGI2506005', 'Nina'),
+('PJN2507003', '2025-07-22', 'Dipinjam', 'PGI2506008', 'Rini'),
+('PJN2507004', '2025-07-15', 'Dipinjam', 'PGI2506003', 'Rani'),
+('PJN2507005', '2025-07-22', 'Dipinjam', 'PGI2506005', 'Nina');
 
 -- --------------------------------------------------------
 
@@ -155,6 +150,47 @@ CREATE TABLE `peminjaman_sementara` (
   `model` varchar(50) DEFAULT NULL,
   `serial_number` varchar(100) DEFAULT NULL,
   `status` enum('Tersedia','Dipinjam','Rusak','Hilang') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `pengembalian`
+--
+
+CREATE TABLE `pengembalian` (
+  `id_pengembalian` varchar(30) NOT NULL,
+  `id_peminjaman` varchar(30) DEFAULT NULL,
+  `tanggal_peminjaman` date DEFAULT NULL,
+  `tanggal_pengembalian` date DEFAULT NULL,
+  `status` enum('Lengkap','Rusak','Hilang') DEFAULT 'Lengkap',
+  `id_pegawai` varchar(30) DEFAULT NULL,
+  `nama_pegawai` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `pengembalian`
+--
+
+INSERT INTO `pengembalian` (`id_pengembalian`, `id_peminjaman`, `tanggal_peminjaman`, `tanggal_pengembalian`, `status`, `id_pegawai`, `nama_pegawai`) VALUES
+('PGN2507001', 'PJN2507002', '2025-07-23', '2025-07-30', 'Lengkap', 'PGI2506005', 'Nina'),
+('PGN2507002', 'PJN2507003', '2025-07-22', '2025-07-18', 'Lengkap', 'PGI2506008', 'Rini');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `pengembalian_sementara`
+--
+
+CREATE TABLE `pengembalian_sementara` (
+  `id_perangkat` varchar(10) NOT NULL,
+  `jenis_perangkat` varchar(100) DEFAULT NULL,
+  `merek` varchar(100) DEFAULT NULL,
+  `model` varchar(100) DEFAULT NULL,
+  `serial_number` varchar(100) DEFAULT NULL,
+  `kondisi_perangkat` varchar(100) DEFAULT NULL,
+  `keterangan` text DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -209,7 +245,8 @@ INSERT INTO `tiket` (`id_tiket`, `start_date`, `end_date`, `status`, `id_pegawai
 ('TKT2506002', '2025-06-10', '2025-06-26', 'Selesai', 'PGI2506007', 'Nisa'),
 ('TKT2506003', '2025-06-20', '2025-06-28', 'Proses', 'PGI2506008', 'Rini'),
 ('TKT2506004', '2025-06-17', '2025-06-19', 'Open', 'PGI2506006', 'Niap'),
-('TKT2507001', '2025-07-16', '2025-07-17', 'Open', 'PGI2506005', 'Nina');
+('TKT2507001', '2025-07-16', '2025-07-17', 'Open', 'PGI2506005', 'Nina'),
+('TKT2507002', '2025-07-17', '2025-07-19', 'Proses', 'PGI2506005', 'Nina');
 
 -- --------------------------------------------------------
 
@@ -273,6 +310,20 @@ ALTER TABLE `peminjaman_sementara`
   ADD UNIQUE KEY `serial_number` (`serial_number`);
 
 --
+-- Indeks untuk tabel `pengembalian`
+--
+ALTER TABLE `pengembalian`
+  ADD PRIMARY KEY (`id_pengembalian`),
+  ADD KEY `id_peminjaman` (`id_peminjaman`),
+  ADD KEY `id_pegawai` (`id_pegawai`);
+
+--
+-- Indeks untuk tabel `pengembalian_sementara`
+--
+ALTER TABLE `pengembalian_sementara`
+  ADD PRIMARY KEY (`id_perangkat`);
+
+--
 -- Indeks untuk tabel `perangkat_it`
 --
 ALTER TABLE `perangkat_it`
@@ -301,6 +352,23 @@ ALTER TABLE `users`
 --
 ALTER TABLE `users`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
+--
+
+--
+-- Ketidakleluasaan untuk tabel `pengembalian`
+--
+ALTER TABLE `pengembalian`
+  ADD CONSTRAINT `pengembalian_ibfk_1` FOREIGN KEY (`id_peminjaman`) REFERENCES `peminjaman` (`id_peminjaman`),
+  ADD CONSTRAINT `pengembalian_ibfk_2` FOREIGN KEY (`id_pegawai`) REFERENCES `pegawaii` (`id_pegawai`);
+
+--
+-- Ketidakleluasaan untuk tabel `pengembalian_sementara`
+--
+ALTER TABLE `pengembalian_sementara`
+  ADD CONSTRAINT `pengembalian_sementara_ibfk_1` FOREIGN KEY (`id_perangkat`) REFERENCES `perangkat_it` (`id_perangkat`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

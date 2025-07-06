@@ -1,21 +1,19 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package View;
+import config.Database;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
-/**
- *
- * @author Draaa
- */
 public class MenuDashboard extends javax.swing.JPanel {
-
-    /**
-     * Creates new form menuDashboard
-     */
+  
+      private final Connection conn;
+    
     public MenuDashboard() {
         initComponents();
+        conn = Database.getConnection();
+        
+        loadData();
     }
 
     /**
@@ -28,18 +26,22 @@ public class MenuDashboard extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        cardAnggota = new Castom.PanelCustom();
+        cardPegawai = new Castom.PanelCustom();
+        lb_anggota3 = new javax.swing.JLabel();
+        lb_jumlahPegawai = new javax.swing.JLabel();
+        lb_icon4 = new javax.swing.JLabel();
+        cardTiket = new Castom.PanelCustom();
         lb_anggota = new javax.swing.JLabel();
-        lb_jumlahAnggota = new javax.swing.JLabel();
+        lb_jumlahTiket = new javax.swing.JLabel();
         lb_icon3 = new javax.swing.JLabel();
-        cardAnggota1 = new Castom.PanelCustom();
-        lb_anggota1 = new javax.swing.JLabel();
-        lb_jumlahAnggota1 = new javax.swing.JLabel();
-        lb_icon1 = new javax.swing.JLabel();
-        cardAnggota2 = new Castom.PanelCustom();
+        cardPeminjaman = new Castom.PanelCustom();
         lb_anggota2 = new javax.swing.JLabel();
-        lb_jumlahAnggota2 = new javax.swing.JLabel();
-        lb_icon2 = new javax.swing.JLabel();
+        lb_jumlahPeminjaman = new javax.swing.JLabel();
+        lb_icon5 = new javax.swing.JLabel();
+        cardPengembalian = new Castom.PanelCustom();
+        lb_anggota4 = new javax.swing.JLabel();
+        lb_jumlahPengembalian = new javax.swing.JLabel();
+        lb_icon6 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -50,159 +52,193 @@ public class MenuDashboard extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        cardAnggota.setBackground(new java.awt.Color(102, 204, 255));
-        cardAnggota.setPreferredSize(new java.awt.Dimension(196, 129));
-        cardAnggota.setRoundBottomLeft(30);
-        cardAnggota.setRoundBottomRight(30);
-        cardAnggota.setRoundTopLeft(30);
-        cardAnggota.setRoundTopRight(30);
+        cardPegawai.setBackground(new java.awt.Color(102, 204, 255));
+        cardPegawai.setPreferredSize(new java.awt.Dimension(196, 129));
+        cardPegawai.setRoundBottomLeft(30);
+        cardPegawai.setRoundBottomRight(30);
+        cardPegawai.setRoundTopLeft(30);
+        cardPegawai.setRoundTopRight(30);
+
+        lb_anggota3.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lb_anggota3.setForeground(new java.awt.Color(102, 102, 102));
+        lb_anggota3.setText("Pegawai");
+
+        lb_jumlahPegawai.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_jumlahPegawai.setForeground(new java.awt.Color(0, 102, 153));
+        lb_jumlahPegawai.setText("999");
+
+        lb_icon4.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_icon4.setForeground(new java.awt.Color(0, 102, 153));
+        lb_icon4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/pegawai (2).png"))); // NOI18N
+
+        javax.swing.GroupLayout cardPegawaiLayout = new javax.swing.GroupLayout(cardPegawai);
+        cardPegawai.setLayout(cardPegawaiLayout);
+        cardPegawaiLayout.setHorizontalGroup(
+            cardPegawaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardPegawaiLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(cardPegawaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lb_anggota3)
+                    .addComponent(lb_jumlahPegawai))
+                .addGap(20, 20, 20)
+                .addComponent(lb_icon4)
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
+        cardPegawaiLayout.setVerticalGroup(
+            cardPegawaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardPegawaiLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(cardPegawaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lb_icon4)
+                    .addGroup(cardPegawaiLayout.createSequentialGroup()
+                        .addComponent(lb_anggota3)
+                        .addGap(20, 20, 20)
+                        .addComponent(lb_jumlahPegawai)))
+                .addGap(30, 30, 30))
+        );
+
+        cardTiket.setBackground(new java.awt.Color(102, 204, 255));
+        cardTiket.setPreferredSize(new java.awt.Dimension(196, 129));
+        cardTiket.setRoundBottomLeft(30);
+        cardTiket.setRoundBottomRight(30);
+        cardTiket.setRoundTopLeft(30);
+        cardTiket.setRoundTopRight(30);
 
         lb_anggota.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lb_anggota.setForeground(new java.awt.Color(102, 102, 102));
-        lb_anggota.setText("Tiket Aktif");
+        lb_anggota.setText("Tiket ");
 
-        lb_jumlahAnggota.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
-        lb_jumlahAnggota.setForeground(new java.awt.Color(0, 102, 153));
-        lb_jumlahAnggota.setText("999");
+        lb_jumlahTiket.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_jumlahTiket.setForeground(new java.awt.Color(0, 102, 153));
+        lb_jumlahTiket.setText("999");
 
         lb_icon3.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
         lb_icon3.setForeground(new java.awt.Color(0, 102, 153));
-        lb_icon3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/Dashboartiket1.png"))); // NOI18N
+        lb_icon3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/tickett.png"))); // NOI18N
 
-        javax.swing.GroupLayout cardAnggotaLayout = new javax.swing.GroupLayout(cardAnggota);
-        cardAnggota.setLayout(cardAnggotaLayout);
-        cardAnggotaLayout.setHorizontalGroup(
-            cardAnggotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardAnggotaLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(cardAnggotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout cardTiketLayout = new javax.swing.GroupLayout(cardTiket);
+        cardTiket.setLayout(cardTiketLayout);
+        cardTiketLayout.setHorizontalGroup(
+            cardTiketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardTiketLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(cardTiketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lb_anggota)
-                    .addGroup(cardAnggotaLayout.createSequentialGroup()
-                        .addComponent(lb_jumlahAnggota)
-                        .addGap(18, 18, 18)
-                        .addComponent(lb_icon3)))
-                .addContainerGap(33, Short.MAX_VALUE))
+                    .addComponent(lb_jumlahTiket))
+                .addGap(20, 20, 20)
+                .addComponent(lb_icon3)
+                .addContainerGap(26, Short.MAX_VALUE))
         );
-        cardAnggotaLayout.setVerticalGroup(
-            cardAnggotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardAnggotaLayout.createSequentialGroup()
+        cardTiketLayout.setVerticalGroup(
+            cardTiketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardTiketLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(cardAnggotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(cardAnggotaLayout.createSequentialGroup()
+                .addGroup(cardTiketLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lb_icon3)
+                    .addGroup(cardTiketLayout.createSequentialGroup()
                         .addComponent(lb_anggota)
                         .addGap(20, 20, 20)
-                        .addComponent(lb_jumlahAnggota))
-                    .addGroup(cardAnggotaLayout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addComponent(lb_icon3)))
-                .addGap(22, 22, 22))
+                        .addComponent(lb_jumlahTiket)))
+                .addGap(30, 30, 30))
         );
 
-        cardAnggota1.setBackground(new java.awt.Color(102, 204, 255));
-        cardAnggota1.setPreferredSize(new java.awt.Dimension(196, 129));
-        cardAnggota1.setRoundBottomLeft(30);
-        cardAnggota1.setRoundBottomRight(30);
-        cardAnggota1.setRoundTopLeft(30);
-        cardAnggota1.setRoundTopRight(30);
-
-        lb_anggota1.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
-        lb_anggota1.setForeground(new java.awt.Color(102, 102, 102));
-        lb_anggota1.setText("Pengadaan Baru");
-
-        lb_jumlahAnggota1.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
-        lb_jumlahAnggota1.setForeground(new java.awt.Color(0, 102, 153));
-        lb_jumlahAnggota1.setText("999");
-
-        lb_icon1.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
-        lb_icon1.setForeground(new java.awt.Color(0, 102, 153));
-        lb_icon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/Dashboardpengadaan1.png"))); // NOI18N
-
-        javax.swing.GroupLayout cardAnggota1Layout = new javax.swing.GroupLayout(cardAnggota1);
-        cardAnggota1.setLayout(cardAnggota1Layout);
-        cardAnggota1Layout.setHorizontalGroup(
-            cardAnggota1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardAnggota1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(cardAnggota1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(cardAnggota1Layout.createSequentialGroup()
-                        .addComponent(lb_anggota1)
-                        .addGap(94, 94, 94))
-                    .addGroup(cardAnggota1Layout.createSequentialGroup()
-                        .addComponent(lb_jumlahAnggota1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lb_icon1)
-                        .addGap(28, 28, 28))))
-        );
-        cardAnggota1Layout.setVerticalGroup(
-            cardAnggota1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardAnggota1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lb_anggota1)
-                .addGroup(cardAnggota1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(cardAnggota1Layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(lb_jumlahAnggota1))
-                    .addGroup(cardAnggota1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lb_icon1)))
-                .addGap(27, 27, 27))
-        );
-
-        cardAnggota2.setBackground(new java.awt.Color(102, 204, 255));
-        cardAnggota2.setPreferredSize(new java.awt.Dimension(196, 129));
-        cardAnggota2.setRoundBottomLeft(30);
-        cardAnggota2.setRoundBottomRight(30);
-        cardAnggota2.setRoundTopLeft(30);
-        cardAnggota2.setRoundTopRight(30);
+        cardPeminjaman.setBackground(new java.awt.Color(102, 204, 255));
+        cardPeminjaman.setPreferredSize(new java.awt.Dimension(196, 129));
+        cardPeminjaman.setRoundBottomLeft(30);
+        cardPeminjaman.setRoundBottomRight(30);
+        cardPeminjaman.setRoundTopLeft(30);
+        cardPeminjaman.setRoundTopRight(30);
 
         lb_anggota2.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lb_anggota2.setForeground(new java.awt.Color(102, 102, 102));
-        lb_anggota2.setText("Peminjaman Aktif");
+        lb_anggota2.setText("Peminjaman ");
 
-        lb_jumlahAnggota2.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
-        lb_jumlahAnggota2.setForeground(new java.awt.Color(0, 102, 153));
-        lb_jumlahAnggota2.setText("999");
+        lb_jumlahPeminjaman.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_jumlahPeminjaman.setForeground(new java.awt.Color(0, 102, 153));
+        lb_jumlahPeminjaman.setText("999");
 
-        lb_icon2.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
-        lb_icon2.setForeground(new java.awt.Color(0, 102, 153));
-        lb_icon2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/Dashboardpeminjaman1.png"))); // NOI18N
+        lb_icon5.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_icon5.setForeground(new java.awt.Color(0, 102, 153));
+        lb_icon5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/dpeminjaman.png"))); // NOI18N
 
-        javax.swing.GroupLayout cardAnggota2Layout = new javax.swing.GroupLayout(cardAnggota2);
-        cardAnggota2.setLayout(cardAnggota2Layout);
-        cardAnggota2Layout.setHorizontalGroup(
-            cardAnggota2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardAnggota2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(cardAnggota2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout cardPeminjamanLayout = new javax.swing.GroupLayout(cardPeminjaman);
+        cardPeminjaman.setLayout(cardPeminjamanLayout);
+        cardPeminjamanLayout.setHorizontalGroup(
+            cardPeminjamanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardPeminjamanLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(cardPeminjamanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lb_anggota2)
-                    .addGroup(cardAnggota2Layout.createSequentialGroup()
-                        .addComponent(lb_jumlahAnggota2)
-                        .addGap(28, 28, 28)
-                        .addComponent(lb_icon2)))
-                .addContainerGap(23, Short.MAX_VALUE))
+                    .addComponent(lb_jumlahPeminjaman))
+                .addGap(10, 10, 10)
+                .addComponent(lb_icon5, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(30, Short.MAX_VALUE))
         );
-        cardAnggota2Layout.setVerticalGroup(
-            cardAnggota2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardAnggota2Layout.createSequentialGroup()
+        cardPeminjamanLayout.setVerticalGroup(
+            cardPeminjamanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardPeminjamanLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lb_anggota2)
-                .addGroup(cardAnggota2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(cardAnggota2Layout.createSequentialGroup()
+                .addGroup(cardPeminjamanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lb_icon5)
+                    .addGroup(cardPeminjamanLayout.createSequentialGroup()
+                        .addComponent(lb_anggota2)
                         .addGap(20, 20, 20)
-                        .addComponent(lb_jumlahAnggota2))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardAnggota2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lb_icon2)))
-                .addContainerGap())
+                        .addComponent(lb_jumlahPeminjaman)))
+                .addGap(28, 28, 28))
+        );
+
+        cardPengembalian.setBackground(new java.awt.Color(102, 204, 255));
+        cardPengembalian.setPreferredSize(new java.awt.Dimension(196, 129));
+        cardPengembalian.setRoundBottomLeft(30);
+        cardPengembalian.setRoundBottomRight(30);
+        cardPengembalian.setRoundTopLeft(30);
+        cardPengembalian.setRoundTopRight(30);
+
+        lb_anggota4.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lb_anggota4.setForeground(new java.awt.Color(102, 102, 102));
+        lb_anggota4.setText("Pengembalian");
+
+        lb_jumlahPengembalian.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_jumlahPengembalian.setForeground(new java.awt.Color(0, 102, 153));
+        lb_jumlahPengembalian.setText("999");
+
+        lb_icon6.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        lb_icon6.setForeground(new java.awt.Color(0, 102, 153));
+        lb_icon6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/dpengembalian1.png"))); // NOI18N
+
+        javax.swing.GroupLayout cardPengembalianLayout = new javax.swing.GroupLayout(cardPengembalian);
+        cardPengembalian.setLayout(cardPengembalianLayout);
+        cardPengembalianLayout.setHorizontalGroup(
+            cardPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardPengembalianLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(cardPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lb_anggota4)
+                    .addComponent(lb_jumlahPengembalian))
+                .addGap(10, 10, 10)
+                .addComponent(lb_icon6, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
+        cardPengembalianLayout.setVerticalGroup(
+            cardPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardPengembalianLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(cardPengembalianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lb_icon6)
+                    .addGroup(cardPengembalianLayout.createSequentialGroup()
+                        .addComponent(lb_anggota4)
+                        .addGap(20, 20, 20)
+                        .addComponent(lb_jumlahPengembalian)))
+                .addGap(30, 30, 30))
         );
 
         jLabel1.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel1.setText("Tiket Terbaru");
+        jLabel1.setText("Riwayat Tiket ");
 
         jLabel2.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel2.setText("Master Data > Dashboard");
+        jLabel2.setText("Dashboard");
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Image/dashboard (1).png"))); // NOI18N
 
@@ -224,26 +260,29 @@ public class MenuDashboard extends javax.swing.JPanel {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                            .addGap(0, 0, Short.MAX_VALUE)
+                            .addComponent(jLabel3)
+                            .addGap(18, 18, 18)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGap(42, 42, 42)
+                            .addComponent(cardPegawai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(73, 73, 73)
+                            .addComponent(cardTiket, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(76, 76, 76)
+                            .addComponent(cardPeminjaman, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(91, 91, 91)
+                            .addComponent(cardPengembalian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(25, 25, 25)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel1)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(22, 22, 22)
-                                .addComponent(cardAnggota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(88, 88, 88)
-                                .addComponent(cardAnggota2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(100, 100, 100)
-                                .addComponent(cardAnggota1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1571, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addGap(18, 18, 18)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1545, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -253,13 +292,14 @@ public class MenuDashboard extends javax.swing.JPanel {
                     .addComponent(jLabel3)
                     .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(cardAnggota1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cardAnggota, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cardAnggota2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cardTiket, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cardPeminjaman, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cardPegawai, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cardPengembalian, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(72, 72, 72)
                 .addComponent(jLabel1)
-                .addGap(62, 62, 62)
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 595, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(272, 272, 272))
         );
@@ -269,9 +309,10 @@ public class MenuDashboard extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private Castom.PanelCustom cardAnggota;
-    private Castom.PanelCustom cardAnggota1;
-    private Castom.PanelCustom cardAnggota2;
+    private Castom.PanelCustom cardPegawai;
+    private Castom.PanelCustom cardPeminjaman;
+    private Castom.PanelCustom cardPengembalian;
+    private Castom.PanelCustom cardTiket;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -279,13 +320,99 @@ public class MenuDashboard extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane2;
     private Castom.JTable_Custom jTable_Custom1;
     private javax.swing.JLabel lb_anggota;
-    private javax.swing.JLabel lb_anggota1;
     private javax.swing.JLabel lb_anggota2;
-    private javax.swing.JLabel lb_icon1;
-    private javax.swing.JLabel lb_icon2;
+    private javax.swing.JLabel lb_anggota3;
+    private javax.swing.JLabel lb_anggota4;
     private javax.swing.JLabel lb_icon3;
-    private javax.swing.JLabel lb_jumlahAnggota;
-    private javax.swing.JLabel lb_jumlahAnggota1;
-    private javax.swing.JLabel lb_jumlahAnggota2;
+    private javax.swing.JLabel lb_icon4;
+    private javax.swing.JLabel lb_icon5;
+    private javax.swing.JLabel lb_icon6;
+    private javax.swing.JLabel lb_jumlahPegawai;
+    private javax.swing.JLabel lb_jumlahPeminjaman;
+    private javax.swing.JLabel lb_jumlahPengembalian;
+    private javax.swing.JLabel lb_jumlahTiket;
     // End of variables declaration//GEN-END:variables
+
+    
+  private int jumlahPegawai() {
+    int totalPegawai = 0;
+
+    try {
+        String sql = "SELECT COUNT(*) AS total FROM pegawaii";
+        PreparedStatement st = conn.prepareStatement(sql);
+        ResultSet rs = st.executeQuery();
+
+        if (rs.next()) {
+            totalPegawai = rs.getInt("total");
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return totalPegawai;
+}
+  
+   private int jumlahTiket() {
+    int totalTiket = 0;
+
+    try {
+        String sql = "SELECT COUNT(*) AS total FROM tiket";
+        PreparedStatement st = conn.prepareStatement(sql);
+        ResultSet rs = st.executeQuery();
+
+        if (rs.next()) {
+            totalTiket = rs.getInt("total");
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return totalTiket;
+}
+
+   private int jumlahPeminjaman() {
+    int totalPeminjaman = 0;
+
+    try {
+        String sql = "SELECT COUNT(*) AS total FROM peminjaman";
+        PreparedStatement st = conn.prepareStatement(sql);
+        ResultSet rs = st.executeQuery();
+
+        if (rs.next()) {
+            totalPeminjaman = rs.getInt("total");
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return totalPeminjaman;
+}
+    
+   private int jumlahPengembalian() {
+    int totalPengembalian = 0;
+
+    try {
+        String sql = "SELECT COUNT(*) AS total FROM pengembalian";
+        PreparedStatement st = conn.prepareStatement(sql);
+        ResultSet rs = st.executeQuery();
+
+        if (rs.next()) {
+            totalPengembalian = rs.getInt("total");
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return totalPengembalian;
+}
+    
+    
+    
+    
+    private void loadData() {
+        lb_jumlahPegawai.setText(String.valueOf(jumlahPegawai()));
+        lb_jumlahTiket.setText(String.valueOf(jumlahTiket()));
+        lb_jumlahPeminjaman.setText(String.valueOf(jumlahPeminjaman()));
+        lb_jumlahPengembalian.setText(String.valueOf(jumlahPengembalian()));
+    }
 }
